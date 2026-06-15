@@ -3,7 +3,7 @@ check: lint check-package.json
 
 .PHONY: setup
 setup:
-	bun install --no-save
+	bun install --frozen-lockfile
 
 .PHONY: lint
 lint: setup
