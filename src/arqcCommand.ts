@@ -1,6 +1,6 @@
 export const arqcCommand = {
-	path: "arqc",
+  path: "arqc",
 };
 export function setArqcCommandPath(newPath: string) {
-	arqcCommand.path = newPath;
+  arqcCommand.path = newPath;
 }

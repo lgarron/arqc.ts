@@ -31,7 +31,7 @@ interface InProgressBackupActivityJSON extends CommonBackupActivityJSONFields {
     message: string;
 }
 interface FinishedBackupActivityJSON extends CommonBackupActivityJSONFields {
-    message: "Idle";
+    message: "Idle" | "Cleaning up";
     abortReason?: string;
     totalBytes: 0;
     totalFiles: 0;
@@ -61,5 +61,6 @@ declare function pauseBackups(minutes: number): Promise<void>;
 declare function resumeBackups(): Promise<void>;
 declare function listBackupPlans(): Promise<ArqBackupPlan[]>;
 
-export { ArqBackupPlan, type ArqBackupPlanConfig, type BackupActivityJSON, type FinishedBackupActivityJSON, type InProgressBackupActivityJSON, acceptLicenseAgreement, backupActivityJSONAsFinished, listBackupPlans, pauseBackups, resumeBackups, setArqcCommandPath };
+export { ArqBackupPlan, acceptLicenseAgreement, backupActivityJSONAsFinished, listBackupPlans, pauseBackups, resumeBackups, setArqcCommandPath };
+export type { ArqBackupPlanConfig, BackupActivityJSON, FinishedBackupActivityJSON, InProgressBackupActivityJSON };
 ````

@@ -1,13 +1,14 @@
 {
-	"$schema": "../node_modules/readme-cli-help/schema.json",
-	"files": {
-		"./README.md": {
-			"codeFences": [
-				{
-					"infoString": "ts help",
-					"command": ["./script/print-types.ts"]
-				}
-			]
-		}
-	}
+  "$schema": "../node_modules/readme-cli-help/schema.json",
+  "root": "../",
+  "files": {
+    "./README.md": {
+      "codeFences": [
+        {
+          "infoString": "ts help",
+          "command": ["./script/print-types.ts"]
+        }
+      ]
+    }
+  }
 }
