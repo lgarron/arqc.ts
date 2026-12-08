@@ -1,6 +1,6 @@
 {
   "name": "arqc",
-  "version": "0.3.8-dev",
+  "version": "0.3.8",
   "description": "A wrapper for the `arqc` command.",
   "author": "Lucas Garron",
   "license": "MIT",
