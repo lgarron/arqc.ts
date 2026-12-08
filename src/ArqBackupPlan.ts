@@ -26,9 +26,11 @@ export interface InProgressBackupActivityJSON
 	message: string;
 }
 
+const FINISHED_MESSAGES = ["Idle", "Cleaning up"] as const;
+
 export interface FinishedBackupActivityJSON
 	extends CommonBackupActivityJSONFields {
-	message: "Idle";
+	message: "Idle" | "Cleaning up";
 	abortReason?: string;
 	totalBytes: 0;
 	totalFiles: 0;
@@ -52,7 +54,7 @@ export type BackupActivityJSON = InProgressBackupActivityJSON &
 export function backupActivityJSONAsFinished(
 	backupActivityJSON: BackupActivityJSON,
 ): FinishedBackupActivityJSON | null {
-	if (backupActivityJSON.message === "Idle") {
+	if (FINISHED_MESSAGES .includes(backupActivityJSON.message) ){
 		return backupActivityJSON as FinishedBackupActivityJSON;
 	}
 	return null;
