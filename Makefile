@@ -24,6 +24,7 @@ check-package.json:
 
 .PHONY: publish
 publish: setup
+	npm whomami || npm login
 	npm publish
 
 .PHONY: prepublishOnly
