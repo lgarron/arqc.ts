@@ -22,8 +22,8 @@ interface CommonBackupActivityJSONFields {
     dataVersion: number;
     errorCount: number;
     finishedTime: number;
-    subType: string;
-    type: string;
+    subType: "backup" | "retention" | unknown;
+    type: "backup" | unknown;
     updatedTime: number;
     uuid: string;
 }

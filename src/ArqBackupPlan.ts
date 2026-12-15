@@ -15,8 +15,8 @@ interface CommonBackupActivityJSONFields {
   dataVersion: number;
   errorCount: number;
   finishedTime: number;
-  subType: string;
-  type: string;
+  subType: "backup" | "retention" | unknown;
+  type: "backup" | unknown;
   updatedTime: number;
   uuid: string;
 }
@@ -54,6 +54,12 @@ export type BackupActivityJSON = InProgressBackupActivityJSON &
 export function backupActivityJSONAsFinished(
   backupActivityJSON: BackupActivityJSON,
 ): FinishedBackupActivityJSON | null {
+  if (
+    backupActivityJSON.type !== "backup" ||
+    backupActivityJSON.subType !== "backup"
+  ) {
+    return null;
+  }
   if (FINISHED_MESSAGES.includes(backupActivityJSON.message)) {
     return backupActivityJSON as FinishedBackupActivityJSON;
   }
